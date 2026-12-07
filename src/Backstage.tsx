@@ -12,9 +12,9 @@ const FOV = 50;
 const EYE = 165;
 const PAGE = { width: 1100, lift: 10, z: 0 };
 const END = { position: new THREE.Vector3(300, EYE, -500), yaw: 1.98, pitch: 0.05 };
-const STUDIO = { width: 1000, front: 60, curveAt: -700, radius: 220, height: 650 };
+const STUDIO = { width: 2600, front: 60, curveAt: -700, radius: 220, height: 1500 };
 const FLOOR: Rect = {
-  x: [-STUDIO.width / 2 + 40, STUDIO.width / 2 - 40],
+  x: [-460, 460],
   z: [STUDIO.curveAt + 20, PAGE.z - 40],
 };
 const INTRO_MS = 2800;

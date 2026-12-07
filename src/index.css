@@ -64,6 +64,11 @@
   --accent: #ff7a3d;
 }
 
+html {
+  background: var(--bg);
+  overscroll-behavior: none;
+}
+
 body {
   margin: 0;
   background: var(--bg);

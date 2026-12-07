@@ -6,7 +6,6 @@ import {
   EXPERIENCE,
   FEATURED,
   KEYWORDS,
-  LANGS,
   PROJECTS,
   SKILLS,
   UI,
@@ -14,12 +13,11 @@ import {
   type Lang,
 } from "@/content";
 import { CATEGORY_ICONS, LOGOS } from "@/icons";
+import { LangMenu } from "@/LangMenu";
+import { detectLang, saveLang } from "@/lang";
 
 const loadBackstage = () => import("@/Backstage");
 const Backstage = lazy(loadBackstage);
-
-const initialLang = (): Lang =>
-  navigator.language.startsWith("ko") ? "ko" : "en";
 
 const kst = () =>
   new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Seoul" });
@@ -278,7 +276,11 @@ function ProjectPage({
 }
 
 function App() {
-  const [lang, setLang] = useState(initialLang);
+  const [lang, setLangState] = useState(detectLang);
+  const setLang = (l: Lang) => {
+    saveLang(l);
+    setLangState(l);
+  };
   const [dark, setDark] = useState(false);
   const [stage, setStage] = useState<number | null>(null);
   const [route, setRoute] = useState({ path: currentPath(), from: "", fromList: false });
@@ -368,17 +370,8 @@ function App() {
             <span className="hidden sm:inline"> · {t(UI.status)}</span>
           </span>
         </span>
-        <span className="flex gap-3">
-          {(Object.keys(LANGS) as Lang[]).map((l) => (
-            <button
-              key={l}
-              onClick={() => setLang(l)}
-              aria-pressed={l === lang}
-              className={l === lang ? "text-ink" : "hover:text-ink"}
-            >
-              {LANGS[l]}
-            </button>
-          ))}
+        <span className="flex items-center gap-3">
+          <LangMenu lang={lang} setLang={setLang} />
           <button
             onClick={() => (stage === null ? setStage(scrollY) : exitStage(0))}
             className="hidden border-l border-line pl-3 hover:text-ink sm:inline"
@@ -549,6 +542,13 @@ function App() {
         <span className="font-mono text-xs text-muted">
           © 2026 {t(UI.name)}
         </span>
+        <p className="w-full font-mono text-xs text-muted">
+          {t(UI.cookedBefore)}
+          <a href="/" className="text-ink underline underline-offset-4 hover:text-accent">
+            glasscube
+          </a>
+          {t(UI.cookedAfter)}
+        </p>
       </footer>
     </main>
   );
