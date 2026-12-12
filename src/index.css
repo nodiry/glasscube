@@ -6,52 +6,76 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --font-sans: "IBM Plex Sans", "IBM Plex Sans KR", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", "IBM Plex Sans KR", ui-monospace, monospace;
+  --color-surface: var(--surface);
+  --font-sans: Pretendard, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", Pretendard, ui-monospace, monospace;
 }
 
 @theme inline {
   --text-xs: var(--fs-xs);
+  --text-xs--line-height: normal;
   --text-sm: var(--fs-sm);
+  --text-sm--line-height: normal;
   --text-base: var(--fs-base);
+  --text-base--line-height: normal;
   --text-lg: var(--fs-lg);
+  --text-lg--line-height: normal;
   --text-xl: var(--fs-xl);
-  --text-2xl: var(--fs-2xl);
+  --text-xl--line-height: normal;
   --text-5xl: var(--fs-5xl);
-  --text-7xl: var(--fs-7xl);
+  --text-5xl--line-height: normal;
+  --text-9xl: var(--fs-9xl);
+  --text-9xl--line-height: normal;
+}
+
+@theme {
+  --animate-blink: blink 1s step-end infinite;
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-ink);
 }
 
 :root {
-  --fs-xs: 0.8rem;
-  --fs-sm: 0.9rem;
-  --fs-base: 1.05rem;
-  --fs-lg: 1.2rem;
-  --fs-xl: 1.3rem;
-  --fs-2xl: 1.6rem;
-  --fs-5xl: 3rem;
-  --fs-7xl: 4.5rem;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-5xl: 2.25rem;
+  --fs-9xl: 4.5rem;
 }
 
 @media (min-width: 48rem) {
   :root {
-    --fs-xs: 1rem;
-    --fs-sm: 1.15rem;
-    --fs-base: 1.3rem;
+    --fs-sm: 1rem;
+    --fs-base: 1.25rem;
     --fs-lg: 1.5rem;
-    --fs-xl: 1.65rem;
-    --fs-2xl: 2rem;
-    --fs-5xl: 4rem;
-    --fs-7xl: 6rem;
+    --fs-xl: 1.75rem;
+    --fs-5xl: 3.5rem;
+    --fs-9xl: 9.5rem;
   }
 }
 
 :root {
   color-scheme: light;
   --bg: #f6f5f1;
-  --ink: #15171a;
-  --muted: #5b5f66;
-  --line: #dddbd3;
+  --ink: #000000;
+  --muted: #4c4c4c;
+  --line: #dddddd;
   --accent: #e8500e;
+  --surface: #ffffff;
 }
 
 :root[data-theme="dark"],
@@ -62,6 +86,7 @@
   --muted: #9aa1ab;
   --line: #242c36;
   --accent: #ff7a3d;
+  --surface: #161b22;
 }
 
 html {
@@ -75,7 +100,10 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  line-height: 1.6;
+  font-weight: 500;
+  line-height: normal;
+  word-break: keep-all;
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -86,4 +114,80 @@ body {
 [data-stage] .bg-bg,
 [data-stage] .bg-line {
   background: transparent;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes unmask {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+[data-reveal]:not([data-in]) {
+  opacity: 0;
+}
+
+[data-reveal][data-in] {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+[data-reveal="unmask"][data-in] {
+  animation-name: unmask;
+  animation-duration: 1s;
+}
+
+[data-reveal="draw"][data-in] {
+  animation-name: draw;
+  animation-duration: 1.6s;
+}
+
+[data-reveal="pop"][data-in] {
+  animation-name: pop;
+}
+
+[data-reveal="wipe"][data-in] {
+  animation-name: wipe;
+  animation-duration: 1.2s;
+}
+
+[data-stage] [data-reveal] {
+  opacity: 1;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
 }

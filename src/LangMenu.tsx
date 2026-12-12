@@ -1,6 +1,8 @@
-import { Check, Languages } from "lucide-react";
+import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { LANGS, type Lang } from "@/content";
+
+const CODES: Record<Lang, string> = { en: "EN", ko: "KR", ru: "RU", uz: "UZ" };
 
 export function LangMenu({ lang, setLang }: { lang: Lang; setLang: (lang: Lang) => void }) {
   const [open, setOpen] = useState(false);
@@ -25,9 +27,9 @@ export function LangMenu({ lang, setLang }: { lang: Lang; setLang: (lang: Lang) 
         onClick={() => setOpen((o) => !o)}
         aria-label="Language"
         aria-expanded={open}
-        className="hover:text-ink"
+        className="transition-colors hover:text-accent"
       >
-        <Languages className="size-4" />
+        {CODES[lang]}
       </button>
       {open && (
         <ul className="absolute right-0 top-full z-50 mt-2 min-w-36 border border-line bg-bg p-1 shadow-lg">
