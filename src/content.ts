@@ -49,6 +49,12 @@ export const UI = {
     ru: "Скачать CV",
     uz: "CV yuklab olish",
   },
+  coverLetter: {
+    en: "Cover letter",
+    ko: "커버레터 (영문)",
+    ru: "Сопроводительное письмо",
+    uz: "Motivatsion xat",
+  },
   workTogether: {
     en: "Let’s work together",
     ko: "함께 일해요",
@@ -133,6 +139,8 @@ export const CV = {
   en: "/cv/Nodirbek_Bokiev_CV.pdf",
   ko: "/cv/Nodirbek_Bokiev_Iryeokseo.pdf",
 };
+
+export const COVER_LETTER = "/cv/Nodirbek_Bokiev_Cover_Letter.pdf";
 
 export const GITHUB = "https://github.com/nodiry";
 export const REPO = "https://github.com/nodiry/glasscube";

@@ -17,6 +17,7 @@ import {
   Phone,
 } from "lucide-react";
 import {
+  COVER_LETTER,
   CV,
   EDUCATION,
   EMAIL,
@@ -424,6 +425,10 @@ function Home({ t, lang }: { t: T; lang: Lang }) {
               className={PRIMARY}
             >
               {t(UI.downloadCv)}
+              <ArrowDownToLine className="size-6 transition-transform group-hover:translate-y-0.5" />
+            </a>
+            <a href={COVER_LETTER} download className={`${OUTLINE} pl-4 pr-3`}>
+              {t(UI.coverLetter)}
               <ArrowDownToLine className="size-6 transition-transform group-hover:translate-y-0.5" />
             </a>
             <Socials />
