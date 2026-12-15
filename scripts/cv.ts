@@ -129,4 +129,4 @@ async function pdf(html: string, out: string) {
 
 await mkdir(`${PUBLIC}/cv`, { recursive: true });
 await pdf(cv, CV.en);
-await pdf(letter, COVER_LETTER);
+await pdf(letter, COVER_LETTER.en);

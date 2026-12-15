@@ -389,6 +389,7 @@ function Typed({ text }: { text: string }) {
 }
 
 function Home({ t, lang }: { t: T; lang: Lang }) {
+  const docLang = lang === "ko" ? "ko" : "en";
   return (
     <>
       <section className="flex flex-col gap-10 py-12 md:py-20 lg:flex-row lg:items-center lg:justify-between">
@@ -420,15 +421,12 @@ function Home({ t, lang }: { t: T; lang: Lang }) {
             className="flex flex-wrap items-center gap-6"
           >
             <a
-              href={CV[lang === "ko" ? "ko" : "en"]}
+              href={CV[docLang]}
               download
+              onClick={() => window.open(COVER_LETTER[docLang], "_blank", "noopener")}
               className={PRIMARY}
             >
               {t(UI.downloadCv)}
-              <ArrowDownToLine className="size-6 transition-transform group-hover:translate-y-0.5" />
-            </a>
-            <a href={COVER_LETTER} download className={`${OUTLINE} pl-4 pr-3`}>
-              {t(UI.coverLetter)}
               <ArrowDownToLine className="size-6 transition-transform group-hover:translate-y-0.5" />
             </a>
             <Socials />
