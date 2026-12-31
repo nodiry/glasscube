@@ -33,6 +33,7 @@ import {
 import { LOGOS, SOCIAL_ICONS, type Glyph } from "@/icons";
 import { LangMenu } from "@/LangMenu";
 import { detectLang, saveLang } from "@/lang";
+import { StatusPage } from "./StatusPage";
 
 const loadBackstage = () => import("@/Backstage");
 const Backstage = lazy(loadBackstage);
@@ -145,6 +146,10 @@ type T = (s: L) => string;
 const ALL_HREF = "/work";
 const projectHref = (slug: string) => `${ALL_HREF}/${slug}`;
 const isRoute = (path: string) => path === "/" || path.startsWith(ALL_HREF);
+const exists = (path: string) =>
+  path === "/" ||
+  path === ALL_HREF ||
+  PROJECTS.some((p) => path === projectHref(p.slug));
 const currentPath = () => location.pathname.replace(/(.)\/$/, "$1");
 const dotted = (ym: string) => ym.replace("-", ".");
 
@@ -739,6 +744,8 @@ function App() {
     history.pushState(null, "", href);
     dispatchEvent(new PopStateEvent("popstate"));
   };
+
+  if (!exists(route.path)) return <StatusPage code={404} />;
 
   const page = (
     <div>
