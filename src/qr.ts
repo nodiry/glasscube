@@ -161,7 +161,7 @@ export function buildQrHologram(shade: Shade, keep: Keep) {
     input.show(`${CONTENT.slice(0, chars)}${chars < CONTENT.length && Math.floor(seconds * 3) % 2 ? "|" : " "}`, ICE);
     ring.geometry.setDrawRange(0, Math.round(clamp((cycle - typed) / DEBOUNCE, 0, 1) * 64) * 6);
     stream(request, route, cycle - requested, SEND.duration, 0.15, cycle >= requested && cycle < built ? 9 : 0);
-    post.show(cycle >= requested && cycle < built + 0.6 ? "POST /api/qr" : "", ICE);
+    post.show(cycle >= requested && cycle < built + 0.6 ? "drawn in your browser" : "", ICE);
 
     const step = SWITCHES.filter((w) => cycle >= w.at).length - 1;
     const angle = seconds * 0.8;

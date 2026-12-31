@@ -185,9 +185,88 @@ body {
   }
 }
 
+[data-pointer="glow"] {
+  isolation: isolate;
+}
+
+[data-pointer="glow"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    18rem circle at calc(var(--px, 0.5) * 100%) calc(var(--py, 0.5) * 100%),
+    color-mix(in oklab, var(--accent) 16%, transparent),
+    transparent
+  );
+}
+
+@media (hover: hover) {
+  [data-pointer="glow"]:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-in] [data-cascade] > li {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  [data-pointer="tilt"] {
+    transition: transform 0.4s ease-out;
+  }
+
+  [data-pointer="tilt"]:hover {
+    transform: perspective(60rem) rotateX(calc((0.5 - var(--py, 0.5)) * 12deg))
+      rotateY(calc((var(--px, 0.5) - 0.5) * 12deg)) scale(1.02);
+  }
+
+  @supports (animation-timeline: view()) {
+    @keyframes sweep {
+      from {
+        background-position: 130% 0;
+      }
+      to {
+        background-position: -30% 0;
+      }
+    }
+
+    @keyframes track {
+      from {
+        transform: scaleY(0);
+      }
+    }
+
+    [data-sweep] {
+      background: linear-gradient(100deg, transparent 25%, var(--accent) 50%, transparent 75%) 130% 0 / 60% 100% no-repeat;
+      background-clip: text;
+      animation: sweep linear both;
+      animation-timeline: view();
+    }
+
+    /* The insets leave a thin band at 60% of the window height, so the line ends where you read */
+    [data-track] {
+      display: block;
+      animation: track linear both;
+      animation-timeline: view(60% 39%);
+    }
+  }
+}
+
+[data-stage] :is([data-sweep], [data-track], [data-cascade] > li) {
+  animation: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    opacity: 1 !important;
-    animation: none !important;
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  [data-reveal][data-in] {
+    animation-name: fade !important;
   }
 }

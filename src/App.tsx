@@ -131,10 +131,10 @@ function Display({ id, children }: { id?: string; children: ReactNode }) {
   return (
     <h2
       id={id}
-      className="h-[0.79em] overflow-hidden text-9xl font-black uppercase text-outline"
+      className="h-[0.79em] overflow-clip text-9xl font-black uppercase text-outline"
     >
       <span data-reveal="unmask" className="block">
-        {children}
+        <span data-sweep>{children}</span>
       </span>
     </h2>
   );
@@ -183,7 +183,7 @@ function ProjectLinks({
 }) {
   const links = [
     ...(p.demo ? [{ href: p.demo, label: t(UI.demo) }] : []),
-    { href: p.github, label: t(UI.code) },
+    ...(p.github ? [{ href: p.github, label: t(UI.code) }] : []),
   ];
   return (
     <p className={`relative z-10 flex gap-8 md:leading-7 ${className ?? ""}`}>
@@ -215,6 +215,7 @@ function ProjectCard({
   return (
     <li
       data-reveal
+      data-pointer="glow"
       style={style}
       className={`group relative flex flex-col justify-between gap-5 border border-muted p-5 transition hover:-translate-y-1 hover:border-accent ${className ?? ""}`}
     >
@@ -335,6 +336,10 @@ function Timeline({
           className={`absolute left-0 w-px origin-top bg-line ${last ? "top-0 h-2" : "top-2 -bottom-20"}`}
         />
         <span
+          data-track
+          className={`absolute left-0 hidden w-px origin-top bg-accent ${last ? "top-0 h-2" : "top-2 -bottom-20"}`}
+        />
+        <span
           data-reveal="pop"
           className="absolute left-0 top-2 size-3.25 -translate-x-1.5 rounded-full bg-accent"
         />
@@ -408,12 +413,21 @@ function Home({ t, lang }: { t: T; lang: Lang }) {
               >
                 <Typed key={lang} text={t(UI.title)} />
               </span>
-              <h1 data-reveal style={stagger(1)} className="text-5xl">
-                {t(UI.greeting)}
-                <br />
-                {t(UI.introBefore)}
-                <strong className="font-bold text-accent">{t(UI.name)}</strong>
-                {t(UI.introAfter)}
+              <h1 className="text-5xl">
+                {[
+                  t(UI.greeting),
+                  <>
+                    {t(UI.introBefore)}
+                    <strong className="font-bold text-accent">{t(UI.name)}</strong>
+                    {t(UI.introAfter)}
+                  </>,
+                ].map((line, i) => (
+                  <span key={i} className="block overflow-clip">
+                    <span data-reveal="unmask" style={stagger(i + 1)} className="block">
+                      {line}
+                    </span>
+                  </span>
+                ))}
               </h1>
             </div>
             <p data-reveal style={stagger(2)}>
@@ -439,6 +453,7 @@ function Home({ t, lang }: { t: T; lang: Lang }) {
         </div>
         <img
           data-reveal="wipe"
+          data-pointer="tilt"
           style={stagger(1)}
           src="/me.jpeg"
           alt={t(UI.name)}
@@ -462,10 +477,11 @@ function Home({ t, lang }: { t: T; lang: Lang }) {
               ]}
               sub={`${t(job.role)} / ${t(job.type)} · ${t(job.place)}`}
             >
-              <ul className="flex flex-col gap-3 text-muted">
-                {job.bullets.map((b) => (
+              <ul data-cascade className="flex flex-col gap-3 text-muted">
+                {job.bullets.map((b, i) => (
                   <li
                     key={b.en}
+                    style={stagger(i + 2)}
                     className="relative pl-2.5 before:absolute before:left-0 before:content-['-']"
                   >
                     {t(b)}
@@ -503,10 +519,11 @@ function Home({ t, lang }: { t: T; lang: Lang }) {
             className="flex min-h-52.25 flex-col gap-5 border border-ink p-5"
           >
             <h3 className="text-lg font-bold">{t(s.title)}</h3>
-            <ul className="flex flex-wrap gap-3">
-              {s.items.map((item) => (
+            <ul data-cascade className="flex flex-wrap gap-3">
+              {s.items.map((item, j) => (
                 <li
                   key={item}
+                  style={stagger((i % 3) + j + 1)}
                   title={item}
                   className="flex max-w-full items-center gap-1 rounded-sm bg-surface px-3 py-1"
                 >
@@ -598,7 +615,7 @@ function ProjectPage({
               {s.images.map((img, j) => (
                 <figure
                   key={img.src}
-                  data-reveal
+                  data-reveal="wipe"
                   style={stagger(j % 2)}
                   className={s.images?.length === 1 ? "sm:col-span-2" : ""}
                 >
@@ -733,6 +750,18 @@ function App() {
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [route.path, stage]);
+
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const el = (e.target as Element).closest<HTMLElement>("[data-pointer]");
+      if (!el || e.pointerType !== "mouse") return;
+      const { left, top, width, height } = el.getBoundingClientRect();
+      el.style.setProperty("--px", String((e.clientX - left) / width));
+      el.style.setProperty("--py", String((e.clientY - top) / height));
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    return () => document.removeEventListener("pointermove", onMove);
+  }, []);
 
   const exitStage = (top: number) => {
     setStage(null);

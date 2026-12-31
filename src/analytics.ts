@@ -171,7 +171,7 @@ export function buildAnalyticsHologram(shade: Shade, keep: Keep) {
   const unit = lines(0.8, color(LIGHT));
   outline(new THREE.BoxGeometry(40, 30, 30), unit, content).position.copy(TRAFFIC);
   mesh(new THREE.BoxGeometry(40, 30, 30), translucent(0.08), content, TRAFFIC.x, TRAFFIC.y, TRAFFIC.z);
-  label("Traffic Server", "Bun · GeoLite2", new THREE.Vector3(TRAFFIC.x, TRAFFIC.y + 34, 0));
+  label("Traffic Server", "Bun · DB-IP", new THREE.Vector3(TRAFFIC.x, TRAFFIC.y + 34, 0));
   const geo = sign(320, 90, 26, [AMBER, SURFACE]);
   geo.sprite.position.set(TRAFFIC.x, TRAFFIC.y - 30, 10);
 

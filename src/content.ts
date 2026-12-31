@@ -343,7 +343,7 @@ export const PROJECTS: {
   description: L;
   stack: string[];
   demo?: string;
-  github: string;
+  github?: string;
   details?: Details;
 }[] = [
   {
@@ -797,6 +797,193 @@ export const PROJECTS: {
     },
   },
   {
+    slug: "polire",
+    featured: true,
+    name: "Polire",
+    tag: {
+      en: "Korean for Uzbek speakers",
+      ko: "우즈베크어 사용자를 위한 한국어",
+      ru: "Корейский для говорящих на узбекском",
+      uz: "O'zbek tilida koreyscha",
+    },
+    description: {
+      en: "Learn Korean one word at a time: 4,604 words, spaced repetition and 1,040 interview questions.",
+      ko: "한 단어씩 배우는 한국어: 단어 4,604개, 간격 반복, 질문 카드 1,040개.",
+      ru: "Корейский по одному слову: 4604 слова, интервальные повторения и 1040 вопросов для разговора.",
+      uz: "Koreys tilini bitta so'zdan o'rganing: 4 604 ta so'z, oraliqli takrorlash va 1 040 ta suhbat savoli.",
+    },
+    stack: ["TypeScript", "Bun", "Express", "PostgreSQL", "React"],
+    demo: "https://polire.glasscube.uz",
+    details: {
+      facts: [
+        {
+          label: {
+            en: "Content",
+            ko: "콘텐츠",
+            ru: "Материалы",
+            uz: "Materiallar",
+          },
+          value: {
+            en: "4,604 words, 1,040 question cards",
+            ko: "단어 4,604개, 질문 카드 1,040개",
+            ru: "4604 слова, 1040 карточек с вопросами",
+            uz: "4 604 ta so'z, 1 040 ta savol kartasi",
+          },
+        },
+        {
+          label: {
+            en: "Sign-in",
+            ko: "로그인",
+            ru: "Вход",
+            uz: "Kirish",
+          },
+          value: {
+            en: "6-digit code by email, no password",
+            ko: "비밀번호 없이 이메일 6자리 코드",
+            ru: "Код из 6 цифр по email, без пароля",
+            uz: "Email orqali 6 xonali kod, parolsiz",
+          },
+        },
+        {
+          label: {
+            en: "Releases",
+            ko: "배포",
+            ru: "Релизы",
+            uz: "Relizlar",
+          },
+          value: {
+            en: "Tested, then staging, then production with rollback",
+            ko: "테스트, 스테이징, 프로덕션 순서로 배포, 실패 시 롤백",
+            ru: "Тесты, стейджинг, затем продакшен с откатом",
+            uz: "Testlar, staging, keyin production, xato bo'lsa orqaga qaytadi",
+          },
+        },
+      ],
+      sections: [
+        {
+          title: OVERVIEW,
+          body: [
+            {
+              en: "A Korean course with Uzbek translations that I built for my own job search in Korea. Words come in packs of 20 with pictures, grouped by TOPIK topic, software topic or word class. Anyone can browse the words and question cards without an account.",
+              ko: "한국에서 구직하며 직접 쓰려고 만든 한국어 학습 앱으로, 우즈베크어 번역을 제공합니다. 단어는 그림과 함께 20개씩 묶여 있고 TOPIK 주제, 소프트웨어 주제, 품사별로 볼 수 있습니다. 단어와 질문 카드는 가입 없이 볼 수 있습니다.",
+              ru: "Курс корейского с узбекским переводом, который я сделал для собственного поиска работы в Корее. Слова собраны в наборы по 20 с картинками и сгруппированы по темам TOPIK, темам для разработчиков или частям речи. Слова и карточки с вопросами доступны без аккаунта.",
+              uz: "Koreyada ish qidirish uchun o'zimga yaratgan, o'zbekcha tarjimali koreys tili kursi. So'zlar rasmlar bilan 20 tadan to'plamlarga bo'lingan va TOPIK mavzusi, dasturlash mavzusi yoki so'z turkumi bo'yicha guruhlangan. So'zlar va savol kartalarini akkauntsiz ham ko'rish mumkin.",
+            },
+          ],
+          images: [
+            {
+              src: "/projects/polire/landing.webp",
+              caption: LANDING,
+            },
+          ],
+        },
+        {
+          title: HOW,
+          body: [
+            {
+              en: "A word starts in Explore, moves to Practice where you type it from memory, and reaches Enriched after two right answers on different days. From there the FSRS algorithm picks the next repeat. The API is Bun and Express with PostgreSQL, and every push is tested before it is deployed.",
+              ko: "단어는 탐색에서 시작해 기억으로 직접 입력하는 연습을 거치고, 서로 다른 날에 두 번 맞히면 완성 단계로 넘어갑니다. 이후에는 FSRS 알고리즘이 다음 복습 시점을 정합니다. API는 Bun과 Express, PostgreSQL로 만들었고 모든 푸시는 배포 전에 테스트를 거칩니다.",
+              ru: "Слово начинается в Explore, переходит в Practice, где его нужно набрать по памяти, и попадает в Enriched после двух верных ответов в разные дни. Дальше алгоритм FSRS выбирает время повторения. API написан на Bun и Express с PostgreSQL, каждый push проходит тесты до деплоя.",
+              uz: "So'z Explore'da boshlanadi, Practice'da uni yoddan yozasiz va turli kunlarda ikki marta to'g'ri javobdan keyin Enriched'ga o'tadi. Keyingi takrorlash vaqtini FSRS algoritmi tanlaydi. API Bun va Express'da, PostgreSQL bilan yozilgan, har bir push deploydan oldin testdan o'tadi.",
+            },
+          ],
+          images: [
+            {
+              src: "/projects/polire/words.webp",
+              caption: {
+                en: "Word packs",
+                ko: "단어 묶음",
+                ru: "Наборы слов",
+                uz: "So'z to'plamlari",
+              },
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "dev",
+    featured: true,
+    name: "dev",
+    description: {
+      en: "Practice system design, languages and developer tools, and type faster. No account.",
+      ko: "시스템 설계, 언어, 개발 도구를 연습하고 타자 속도도 높이는 사이트. 가입 없음.",
+      ru: "Практика system design, языков и инструментов разработчика и скорости печати. Без аккаунта.",
+      uz: "System design, dasturlash tillari va vositalarini mashq qiling, tezroq yozing. Akkauntsiz.",
+    },
+    stack: ["TypeScript", "React", "Web Workers", "Mermaid"],
+    demo: "https://dev.glasscube.uz",
+    details: {
+      facts: [
+        {
+          label: {
+            en: "Cards",
+            ko: "카드",
+            ru: "Карточки",
+            uz: "Kartalar",
+          },
+          value: {
+            en: "202, plus 15 long reads with diagrams",
+            ko: "202개, 다이어그램이 있는 긴 글 15편",
+            ru: "202 и 15 статей с диаграммами",
+            uz: "202 ta va diagrammali 15 ta maqola",
+          },
+        },
+        {
+          label: STORAGE,
+          value: {
+            en: "Progress stays in your browser",
+            ko: "진행 상황은 브라우저에만 저장",
+            ru: "Прогресс хранится в браузере",
+            uz: "Natijalar brauzeringizda qoladi",
+          },
+        },
+      ],
+      sections: [
+        {
+          title: OVERVIEW,
+          body: [
+            {
+              en: "Short cards on system design, JavaScript, TypeScript, Python, Java, SQL, Git, Docker, Kubernetes and more. Read a card, answer one question, then practice it by hand in rounds of eight.",
+              ko: "시스템 설계, JavaScript, TypeScript, Python, Java, SQL, Git, Docker, Kubernetes 등을 다루는 짧은 카드입니다. 카드를 읽고 질문 하나에 답한 뒤, 8개씩 직접 연습합니다.",
+              ru: "Короткие карточки по system design, JavaScript, TypeScript, Python, Java, SQL, Git, Docker, Kubernetes и другим темам. Прочитайте карточку, ответьте на вопрос, а затем закрепите на практике раундами по восемь.",
+              uz: "System design, JavaScript, TypeScript, Python, Java, SQL, Git, Docker, Kubernetes va boshqalar bo'yicha qisqa kartalar. Kartani o'qing, bitta savolga javob bering, keyin sakkiztadan qo'lda mashq qiling.",
+            },
+          ],
+          images: [
+            {
+              src: "/projects/dev/home.webp",
+              caption: LANDING,
+            },
+          ],
+        },
+        {
+          title: HOW,
+          body: [
+            {
+              en: "Your JavaScript runs against real tests in a Web Worker that stops after 3 seconds. Commands are compared after spaces, quotes and separators are normalized, so any correct form counts. The typing trainer has English and Korean words, real shell commands and code.",
+              ko: "작성한 JavaScript는 3초 뒤 멈추는 Web Worker에서 실제 테스트로 검증됩니다. 명령어는 공백, 따옴표, 구분자를 정규화한 뒤 비교합니다. 타자 연습은 영어와 한국어 단어, 실제 셸 명령어, 코드를 지원합니다.",
+              ru: "Ваш JavaScript проверяется настоящими тестами в Web Worker, который останавливается через 3 секунды. Команды сравниваются после нормализации пробелов, кавычек и разделителей. В тренажёре печати есть английские и корейские слова, настоящие команды и код.",
+              uz: "JavaScript kodingiz 3 soniyadan keyin to'xtaydigan Web Worker'da haqiqiy testlar bilan tekshiriladi. Buyruqlar bo'shliq, qo'shtirnoq va ajratgichlar bir xillashtirilgach solishtiriladi. Yozish mashqida inglizcha va koreyscha so'zlar, haqiqiy buyruqlar va kod bor.",
+            },
+          ],
+          images: [
+            {
+              src: "/projects/dev/typist.webp",
+              caption: {
+                en: "Typing a real command",
+                ko: "실제 명령어 타자 연습",
+                ru: "Набор настоящей команды",
+                uz: "Haqiqiy buyruqni yozish",
+              },
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     slug: "secure-chat",
     featured: true,
     name: "Secure Chat",
@@ -904,10 +1091,10 @@ export const PROJECTS: {
         {
           label: STORAGE,
           value: {
-            en: "None, the API keeps nothing",
-            ko: "없음, API가 아무것도 저장하지 않음",
-            ru: "Нет, API ничего не хранит",
-            uz: "Yo'q, API hech narsa saqlamaydi",
+            en: "None, everything stays in your browser",
+            ko: "없음, 모든 작업이 브라우저에서 처리됨",
+            ru: "Нет, всё остаётся в браузере",
+            uz: "Yo'q, hammasi brauzeringizda qoladi",
           },
         },
         {
@@ -939,10 +1126,10 @@ export const PROJECTS: {
           title: HOW,
           body: [
             {
-              en: "The Bun API draws the SVG with its own renderer, with no canvas and no storage, and is covered by 22 tests. The browser rasterizes PNGs at 3x for sharp prints, and on phones the code can be shared through the native share sheet. The UI is in Korean, English and Russian.",
-              ko: "Bun API가 캔버스 없이 직접 만든 렌더러로 SVG를 그리며 아무것도 저장하지 않고, 22개의 테스트로 검증됩니다. PNG는 브라우저에서 3배 해상도로 변환되고, 모바일에서는 기본 공유 기능으로 바로 공유할 수 있습니다. UI는 한국어, 영어, 러시아어를 지원합니다.",
-              ru: "API на Bun рисует SVG собственным рендерером, без canvas и без хранения данных, и покрыт 22 тестами. PNG растеризуется в браузере в 3-кратном разрешении, а на телефоне кодом можно поделиться через системное меню. Интерфейс на корейском, английском и русском.",
-              uz: "Bun API SVG'ni canvas'siz, o'z rendereri bilan chizadi, hech narsa saqlamaydi va 22 ta test bilan qoplangan. PNG brauzerda 3 baravar aniqlikda yaratiladi, telefonda esa kodni tizimning ulashish menyusi orqali yuborish mumkin. Interfeys koreys, ingliz va rus tillarida.",
+              en: "The browser draws the SVG with a renderer I wrote, so there is no server and your links never leave your device. PNGs are exported at 3x for sharp prints, and on phones the code can be shared through the native share sheet. The UI is in Korean, English and Russian.",
+              ko: "직접 만든 렌더러로 브라우저에서 SVG를 그리므로 서버가 없고, 입력한 링크가 기기 밖으로 나가지 않습니다. PNG는 3배 해상도로 변환되고, 모바일에서는 기본 공유 기능으로 바로 공유할 수 있습니다. UI는 한국어, 영어, 러시아어를 지원합니다.",
+              ru: "Браузер рисует SVG моим собственным рендерером, поэтому сервера нет и ссылки не покидают ваше устройство. PNG создаётся в 3-кратном разрешении, а на телефоне кодом можно поделиться через системное меню. Интерфейс на корейском, английском и русском.",
+              uz: "SVG'ni brauzerning o'zi men yozgan renderer bilan chizadi, shuning uchun server yo'q va havolalaringiz qurilmangizdan chiqmaydi. PNG 3 baravar aniqlikda yaratiladi, telefonda esa kodni tizimning ulashish menyusi orqali yuborish mumkin. Interfeys koreys, ingliz va rus tillarida.",
             },
           ],
           images: [
@@ -1111,7 +1298,6 @@ export const PROJECTS: {
   {
     slug: "analytics",
     name: "Analytics",
-    tag: { en: "Archived", ko: "보관됨", ru: "В архиве", uz: "Arxivlangan" },
     description: {
       en: "Self-hostable web analytics: add one script tag, get a full dashboard.",
       ko: "스크립트 한 줄로 쓰는 셀프 호스팅 웹 분석 대시보드.",
@@ -1140,10 +1326,10 @@ export const PROJECTS: {
         {
           label: { en: "Sign-in", ko: "로그인", ru: "Вход", uz: "Kirish" },
           value: {
-            en: "Email with 2FA, or Google",
-            ko: "이메일과 2단계 인증, 또는 Google",
-            ru: "Email с 2FA или Google",
-            uz: "2FA bilan email yoki Google",
+            en: "6-digit code by email, no password",
+            ko: "비밀번호 없이 이메일 6자리 코드",
+            ru: "Код из 6 цифр по email, без пароля",
+            uz: "Email orqali 6 xonali kod, parolsiz",
           },
         },
       ],
@@ -1174,10 +1360,10 @@ export const PROJECTS: {
           title: HOW,
           body: [
             {
-              en: "The embed script sends each visit with navigator.sendBeacon to a small Bun server, which looks up the country with MaxMind GeoLite2 and stores the raw event in MongoDB. Every 15 minutes a cron job in the Elysia API rolls the events up into metrics, and the React dashboard charts them for the last 24 hours, 7 days, 30 days or all time.",
-              ko: "임베드 스크립트가 navigator.sendBeacon으로 방문 데이터를 작은 Bun 서버에 보내면, 서버가 MaxMind GeoLite2로 국가를 확인하고 원본 이벤트를 MongoDB에 저장합니다. Elysia API의 크론 작업이 15분마다 이벤트를 지표로 집계하고, React 대시보드가 최근 24시간, 7일, 30일, 전체 기간으로 차트를 그립니다.",
-              ru: "Скрипт отправляет каждый визит через navigator.sendBeacon на небольшой сервер на Bun, который определяет страну через MaxMind GeoLite2 и сохраняет сырое событие в MongoDB. Каждые 15 минут cron-задача в API на Elysia сворачивает события в метрики, а дашборд на React строит графики за 24 часа, 7 дней, 30 дней или за всё время.",
-              uz: "Skript har bir tashrifni navigator.sendBeacon orqali kichik Bun serveriga yuboradi, server MaxMind GeoLite2 yordamida mamlakatni aniqlaydi va xom hodisani MongoDB'ga saqlaydi. Har 15 daqiqada Elysia API'dagi cron vazifasi hodisalarni metrikalarga yig'adi, React paneli esa so'nggi 24 soat, 7 kun, 30 kun yoki butun davr uchun grafiklar chizadi.",
+              en: "The embed script sends each visit with navigator.sendBeacon to a small Bun server, which looks up the country with DB-IP and stores the raw event in MongoDB. Every 15 minutes a cron job in the Elysia API rolls the events up into metrics, and the React dashboard charts them for the last 24 hours, 7 days, 30 days or all time.",
+              ko: "임베드 스크립트가 navigator.sendBeacon으로 방문 데이터를 작은 Bun 서버에 보내면, 서버가 DB-IP로 국가를 확인하고 원본 이벤트를 MongoDB에 저장합니다. Elysia API의 크론 작업이 15분마다 이벤트를 지표로 집계하고, React 대시보드가 최근 24시간, 7일, 30일, 전체 기간으로 차트를 그립니다.",
+              ru: "Скрипт отправляет каждый визит через navigator.sendBeacon на небольшой сервер на Bun, который определяет страну через DB-IP и сохраняет сырое событие в MongoDB. Каждые 15 минут cron-задача в API на Elysia сворачивает события в метрики, а дашборд на React строит графики за 24 часа, 7 дней, 30 дней или за всё время.",
+              uz: "Skript har bir tashrifni navigator.sendBeacon orqali kichik Bun serveriga yuboradi, server DB-IP yordamida mamlakatni aniqlaydi va xom hodisani MongoDB'ga saqlaydi. Har 15 daqiqada Elysia API'dagi cron vazifasi hodisalarni metrikalarga yig'adi, React paneli esa so'nggi 24 soat, 7 kun, 30 kun yoki butun davr uchun grafiklar chizadi.",
             },
           ],
           images: [
@@ -1276,6 +1462,55 @@ export const PROJECTS: {
                 ru: "Новая партия: синие против красных",
                 uz: "Yangi o'yin: ko'k va qizil",
               },
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: "music",
+    name: "Music",
+    description: {
+      en: "A calm music player with playlists for focus, rest and inspiration. No sign-up, no ads.",
+      ko: "집중, 휴식, 영감을 위한 플레이리스트가 있는 차분한 음악 플레이어. 가입도 광고도 없음.",
+      ru: "Спокойный плеер с плейлистами для концентрации, отдыха и вдохновения. Без регистрации и рекламы.",
+      uz: "Diqqat, dam olish va ilhom uchun pleylistli sokin musiqa pleyeri. Ro'yxatdan o'tishsiz, reklamasiz.",
+    },
+    stack: ["TypeScript", "React", "Bun"],
+    demo: "https://music.glasscube.uz",
+    details: {
+      facts: [
+        {
+          label: {
+            en: "Controls",
+            ko: "조작",
+            ru: "Управление",
+            uz: "Boshqaruv",
+          },
+          value: {
+            en: "Shuffle, repeat, Space to play",
+            ko: "셔플, 반복, 스페이스로 재생",
+            ru: "Перемешивание, повтор, пробел",
+            uz: "Aralashtirish, takrorlash, probel",
+          },
+        },
+      ],
+      sections: [
+        {
+          title: OVERVIEW,
+          body: [
+            {
+              en: "Open it, pick a playlist and press play. It has shuffle, repeat, a full-screen view and a list of what plays next. Space plays and pauses.",
+              ko: "열고, 플레이리스트를 고르고, 재생을 누르면 끝입니다. 셔플, 반복, 전체 화면 보기, 다음 곡 안내를 지원하고 스페이스로 재생하거나 멈춥니다.",
+              ru: "Откройте, выберите плейлист и нажмите play. Есть перемешивание, повтор, полноэкранный режим и следующий трек. Пробел включает и ставит на паузу.",
+              uz: "Oching, pleylistni tanlang va play bosing. Aralashtirish, takrorlash, to'liq ekran va keyingi trek bor. Probel ijro etadi va to'xtatadi.",
+            },
+          ],
+          images: [
+            {
+              src: "/projects/music/home.webp",
+              caption: LANDING,
             },
           ],
         },

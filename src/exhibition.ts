@@ -9,6 +9,7 @@ import { buildChatHologram } from "@/chat";
 import type { Keep, Shade } from "@/hologram";
 import { buildQrHologram } from "@/qr";
 import { buildSchedulerHologram } from "@/scheduler";
+import { showcase } from "@/showcase";
 import { buildStrangerHologram } from "@/stranger";
 import { buildWalletHologram } from "@/wallet";
 
@@ -56,6 +57,9 @@ const HOLOGRAMS: Record<string, (shade: Shade, keep: Keep) => { group: THREE.Gro
   analytics: buildAnalyticsHologram,
   "hello-stranger": buildStrangerHologram,
   antiyoy: buildAntiyoyHologram,
+  polire: showcase("polire", "Polire", ["4,604 words", "1,040 questions", "FSRS repeats", "TOPIK 2 to 6"], "#8b78ff", "#ffe27a"),
+  dev: showcase("dev", "~/dev", ["system design", "langs", "git · docker · k8s", "typist"], "#59c2ff", "#ffd9a0"),
+  music: showcase("music", "Music", ["focus", "rest", "inspiration", "no ads"], "#1ed760", "#c9ffdc"),
 };
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, width: number) {
@@ -120,7 +124,7 @@ function draw(ctx: CanvasRenderingContext2D, index: number, lang: Lang, image?: 
   ctx.fillStyle = "#9aa1ab";
   ctx.font = '400 32px "IBM Plex Mono", monospace';
   const bottom = height - pad;
-  ctx.fillText(host(p.demo ?? p.github), pad, bottom - 36, column);
+  ctx.fillText(host(p.demo ?? p.github ?? ""), pad, bottom - 36, column);
   const stack = wrap(ctx, p.stack.join("  ·  "), column);
   stack.forEach((line, i) => ctx.fillText(line, pad, bottom - 100 - (stack.length - 1 - i) * 46));
 
