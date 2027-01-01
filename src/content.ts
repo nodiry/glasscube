@@ -32,10 +32,10 @@ export const UI = {
   introBefore: { en: "I'm ", ko: "", ru: "я ", uz: "men " },
   introAfter: { en: ".", ko: "입니다.", ru: ".", uz: "." },
   summary: {
-    en: "Full-stack developer in Busan. I build payment systems with Toss, Polar and USDC stablecoins, and the FastAPI and React apps around them.",
-    ko: "부산의 풀스택 개발자입니다. Toss, Polar, USDC 스테이블코인으로 결제 시스템을 만들고, 이를 둘러싼 FastAPI와 React 서비스를 개발합니다.",
-    ru: "Full-stack разработчик из Пусана. Создаю платёжные системы на Toss, Polar и стейблкоине USDC, а также сервисы на FastAPI и React вокруг них.",
-    uz: "Pusandagi full-stack dasturchi. Toss, Polar va USDC steyblkoini bilan to'lov tizimlarini hamda ular atrofidagi FastAPI va React xizmatlarini yarataman.",
+    en: "Full-stack developer in South Korea. I build payment systems with Toss, Polar and USDC stablecoins, and the FastAPI and React apps around them.",
+    ko: "한국에 거주하는 풀스택 개발자입니다. Toss, Polar, USDC 스테이블코인으로 결제 시스템을 만들고, 이를 둘러싼 FastAPI와 React 서비스를 개발합니다.",
+    ru: "Full-stack разработчик в Южной Корее. Создаю платёжные системы на Toss, Polar и стейблкоине USDC, а также сервисы на FastAPI и React вокруг них.",
+    uz: "Janubiy Koreyadagi full-stack dasturchi. Toss, Polar va USDC steyblkoini bilan to'lov tizimlarini hamda ular atrofidagi FastAPI va React xizmatlarini yarataman.",
   },
   contact: {
     en: "Contact",
