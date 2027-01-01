@@ -60,6 +60,7 @@ const HOLOGRAMS: Record<string, (shade: Shade, keep: Keep) => { group: THREE.Gro
   polire: showcase("polire", "Polire", ["4,604 words", "1,040 questions", "FSRS repeats", "TOPIK 2 to 6"], "#8b78ff", "#ffe27a"),
   dev: showcase("dev", "~/dev", ["system design", "langs", "git · docker · k8s", "typist"], "#59c2ff", "#ffd9a0"),
   music: showcase("music", "Music", ["focus", "rest", "inspiration", "no ads"], "#1ed760", "#c9ffdc"),
+  "frozen-stones": showcase("frozen-stones", "Frozen Stones", ["5,000 stones", "head tracking", "off-axis 3D", "GLSL ice"], "#8fd3de", "#f3e3d8"),
 };
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, width: number) {

@@ -1517,6 +1517,87 @@ export const PROJECTS: {
       ],
     },
   },
+  {
+    slug: "frozen-stones",
+    name: "Frozen Stones",
+    description: {
+      en: "A 3D scene of stones frozen in clear ice. The webcam tracks your head and the view shifts with it.",
+      ko: "맑은 얼음 속에 얼어붙은 돌을 담은 3D 장면. 웹캠이 머리 움직임을 추적해 시점이 함께 바뀝니다.",
+      ru: "3D-сцена с камнями, застывшими в прозрачном льду. Веб-камера следит за головой, и ракурс меняется вместе с ней.",
+      uz: "Tiniq muz ichida qotib qolgan toshlarning 3D sahnasi. Veb-kamera boshingizni kuzatadi va ko'rinish u bilan birga o'zgaradi.",
+    },
+    stack: ["TypeScript", "React", "Three.js", "MediaPipe", "Bun"],
+    demo: "https://stones.glasscube.uz",
+    github: "https://github.com/nodiry/frozen-stones",
+    details: {
+      facts: [
+        {
+          label: {
+            en: "Controls",
+            ko: "조작",
+            ru: "Управление",
+            uz: "Boshqaruv",
+          },
+          value: {
+            en: "Your head, or the mouse",
+            ko: "머리 움직임 또는 마우스",
+            ru: "Движения головы или мышь",
+            uz: "Bosh harakati yoki sichqoncha",
+          },
+        },
+        {
+          label: {
+            en: "Privacy",
+            ko: "개인정보",
+            ru: "Приватность",
+            uz: "Maxfiylik",
+          },
+          value: {
+            en: "Video never leaves the browser",
+            ko: "영상은 브라우저 밖으로 나가지 않음",
+            ru: "Видео не покидает браузер",
+            uz: "Video brauzerdan tashqariga chiqmaydi",
+          },
+        },
+      ],
+      sections: [
+        {
+          title: OVERVIEW,
+          body: [
+            {
+              en: "About 5,000 stones, from grit to boulders, hang still in light blue ice. Press Play, allow the camera and move your head: the screen acts as a window into the ice, and near stones shift against the far ones. Without a camera, the mouse does the same.",
+              ko: "작은 알갱이부터 큰 바위까지 약 5,000개의 돌이 연한 푸른 얼음 속에 멈춰 있습니다. Play를 누르고 카메라를 허용한 뒤 머리를 움직이면 화면이 얼음 속을 들여다보는 창이 되고, 가까운 돌과 먼 돌이 서로 다르게 움직여 보입니다. 카메라가 없으면 마우스로도 볼 수 있습니다.",
+              ru: "Около 5000 камней, от крошки до валунов, неподвижно застыли в голубом льду. Нажмите Play, разрешите камеру и двигайте головой: экран становится окном в лёд, а ближние камни смещаются относительно дальних. Без камеры то же самое делает мышь.",
+              uz: "Mayda zarralardan yirik xarsanglargacha 5000 ga yaqin tosh och ko'k muz ichida qimirlamay turadi. Play tugmasini bosing, kameraga ruxsat bering va boshingizni harakatlantiring: ekran muz ichiga ochilgan derazaga aylanadi, yaqin toshlar uzoqdagilarga nisbatan siljiydi. Kamera bo'lmasa, sichqoncha ham shu ishni bajaradi.",
+            },
+          ],
+          images: [{ src: "/projects/frozen-stones/home.jpg", caption: LANDING }],
+        },
+        {
+          title: HOW,
+          body: [
+            {
+              en: "MediaPipe finds the face in each webcam frame, and a One Euro filter removes the shake while the head is still. The head position then drives an off-axis camera, so the perspective is recalculated as if the screen were a pane of glass. The stones are shaped with simplex noise and drawn as instanced meshes, and the frost and fractures are GLSL shaders.",
+              ko: "MediaPipe가 웹캠 프레임마다 얼굴을 찾고, One Euro 필터가 머리를 가만히 두었을 때의 떨림을 없앱니다. 머리 위치로 비대칭 투영(off-axis) 카메라를 움직여 화면이 유리창인 것처럼 원근을 다시 계산합니다. 돌은 심플렉스 노이즈로 모양을 만들어 인스턴싱으로 그리고, 서리와 균열은 GLSL 셰이더로 표현했습니다.",
+              ru: "MediaPipe находит лицо в каждом кадре, а фильтр One Euro убирает дрожание, когда голова неподвижна. Положение головы управляет камерой с внеосевой проекцией, и перспектива пересчитывается так, будто экран это стекло. Форма камней создана симплексным шумом, рисуются они через инстансинг, а иней и трещины сделаны шейдерами GLSL.",
+              uz: "MediaPipe har bir kadrda yuzni topadi, One Euro filtri esa bosh qimirlamay turganda titrashni yo'qotadi. Bosh holati o'qdan siljigan proyeksiyali kamerani boshqaradi va perspektiva ekran xuddi oyna bo'lgandek qayta hisoblanadi. Toshlar shakli simpleks shovqin bilan yaratilib, instancing orqali chiziladi, qirov va yoriqlar esa GLSL sheyderlarida yozilgan.",
+            },
+          ],
+          images: [
+            {
+              src: "/projects/frozen-stones/ice.jpg",
+              caption: {
+                en: "The view while head tracking is on",
+                ko: "머리 추적이 켜진 화면",
+                ru: "Вид при включённом слежении за головой",
+                uz: "Bosh kuzatuvi yoqilgandagi ko'rinish",
+              },
+            },
+          ],
+        },
+      ],
+    },
+  },
 ];
 
 export const FEATURED = PROJECTS.filter((p) => p.featured);
